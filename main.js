@@ -165,10 +165,62 @@ function endQuiz () {
     resultEl.style.display = 'block';
     scoreEl.textContent = score;
 
+    const total = quizData.length;
+    const wrong = attempted - score;
+    const unanswered = total - attempted;   
+    const percent = total === 0 ? 0 : Math.round((score / total) * 100);    
+     if (totalEl) totalEl.textContent = total;
+        if (percentEl) percentEl.textContent = percent;
+         if (summaryEl) {
+            let label = "Keep going";
+            if (percent>=90) label = "Excellent!";
+            else if (percent>=75) label = "Strong!";
+            else if (percent>=50) label = "Good start!";
+            else if (percent>=30) label = "Needs improvement!";
+            else label = "Better luck next time!";
+
+            summaryEl.textContent = `${label}: ${score} / ${total} correct. ${wrong} wrong, ${unanswered} unanswered.`;
+         }
+         if (reviewEl) {
+            reviewEl.innerHTML = '';
+
+            const title = document.createElement('div');
+            title.className('review-title');
+            title.textContent = 'Answer Review';
+            reviewEl.appendChild(title);
+
+            quizData.forEach((q, index) => {
+                const attempt = userAnswers[index];
+                const selected = attempt ? attempt.selected : null;
+                const Correct = attempt ? attempt.Correct : q.answer;
+                const isCorrect = attempt ? attempt.isCorrect : false;
+
+                const item = document.createElement('div');
+                item.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+
+                const qEl = document.createElement('div');
+                qEl.className = 'review-question';
+                qEl.textContent = `${index + 1}. ${q.question}`;
+
+                const metaEl = document.createElement('div');
+                metaEl.className = 'review-meta';
+                
+                const your = document.createElement('div');
+                your.className = 'review-line';
+                your.innerHTML = `<span class="review-label">Your answer:</span> <span class="review-value">${selected ?? 'Unanswered'}</span>`;
+
+                const right = document.createElement('div');
+                right.className = 'review-line';
+                right.innerHTML = `<span class="review-label">Correct:</span> <span class="review-value">${Correct}</span>`;
+
+                const badge = document.createElement('div');
+                badge.className = `review-badge ${isCorrect ? 'Ok' : (selected === null ? `na` : 'wrong')}`;
+                badge.textContent = isCorrect ? 'Correct' : (selected === null ? `Unanswered` : 'Wrong');;
+
+                
+
     
 }
-
-
 
 
 
