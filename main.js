@@ -213,15 +213,43 @@ function endQuiz () {
                 right.className = 'review-line';
                 right.innerHTML = `<span class="review-label">Correct:</span> <span class="review-value">${Correct}</span>`;
 
-                const badge = document.createElement('div');
-                badge.className = `review-badge ${isCorrect ? 'Ok' : (selected === null ? `na` : 'wrong')}`;
+                const badge = document.createElement('span');
+                badge.className = `review-badge ${isCorrect ? 'Ok' : (selected === null ? `na` : 'bad')}`;
                 badge.textContent = isCorrect ? 'Correct' : (selected === null ? `Unanswered` : 'Wrong');;
 
-                
+                meta.appendChild(badge);
+                meta.appendChild(your);
+                meta.appendChild(right);
 
-    
+                item.appendChild(qEl);
+                item.appendChild(meta);
+                reviewEl.appendChild(item);
+         });
 }
+reastartBtn.style.display = 'block';
+}
+reastartBtn.addEventListener('click', () => {
+    currentQuestion = 0;
+    score = 0;
+    attempted = 0;
+    userAnswers = [];
+    streak = 0;
+    timeleft = 15;
+    timerEl.textContent = timeleft;
+    if (streakEl) streakEl.textContent = '0';
 
+    questionEl.style.display = 'block';
+    optionsEl.style.display = 'flex';
+    if (feedbackEl) feedbackEl.style.display = 'block';
+    resultEl.style.display = 'none';
+    reastartBtn.style.display = 'none';
+
+    if (summaryEl) summaryEl.textContent = '';
+    if (reviewEl) reviewEl.innerHTML = '';
+    clearFeedback();
+    loadQuestion();
+});
+loadQuestion();
 
 
 
