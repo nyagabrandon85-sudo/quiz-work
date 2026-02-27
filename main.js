@@ -13,9 +13,9 @@ const quizData=[
 let currentquestion= 0;
 let score= 0;
 let attempt= 0;
-let useranswers= [];
-let timeleft= 15;
-let timeinterval;
+let userAnswers= [];
+let timeLeft= 15;
+let timeInterval;
 let streak= 0;
 let beststreak= 0;
 
@@ -247,6 +247,7 @@ reastartBtn.addEventListener('click', () => {
     if (summaryEl) summaryEl.textContent = '';
     if (reviewEl) reviewEl.innerHTML = '';
     clearFeedback();
+    
     loadQuestion();
 });
 loadQuestion();
